@@ -72,24 +72,27 @@ fun Greeting(modifier: Modifier, appDatabase: FlowerDatabase) {
 
     var updateBouquetTrigger by remember { mutableStateOf(0) }
 
-//    LaunchedEffect(Unit) {
-//        flowerDao.insertFlower(
-//            Flowers(
-//                flowerName = "Tulpan",
-//                flowerCount = 10
-//            )
-//        )
-//        flowerDao.insertFlower(
-//            Flowers(
-//                flowerName = "Red Rose",
-//                flowerCount = 30
-//            )
-//        )
-//    }
+    LaunchedEffect(Unit) {
+        flowerDao.smartInsertFlower(
+            Flowers(
+                flowerName = "Tulpan",
+                flowerCount = 30
+            )
+        )
+        flowerDao.smartInsertFlower(
+            Flowers(
+                flowerName = "Red Rose",
+                flowerCount = 30
+            )
+        )
+//        flowerDao.deleteAllFlowers()
+    }
 
     LaunchedEffect(updateBouquetTrigger) {
         bouquets = flowerDao.getAllBouquets()
         println(flowerDao.getAllBouquets())
+        println(flowerDao.getAllFlowers())
+
     }
 
 
@@ -143,8 +146,6 @@ fun Greeting(modifier: Modifier, appDatabase: FlowerDatabase) {
                 }
             )
         }
-
-
     }
 }
 
@@ -162,7 +163,7 @@ fun BouquetPresentation(
             scope.launch(Dispatchers.IO) {
                 flowerDao.insertFlowersInBouquet(
                     FlowersInBouquetRelation(
-                        bouquet = Bouquet(bouquetName = bouquetName),
+                        bouquet = Bouquet(bouquetName = bouquetName, price = 30),
                         flowers = flowerList
                     )
                 )
@@ -173,7 +174,7 @@ fun BouquetPresentation(
         }
         Button(onClick = {
             scope.launch(Dispatchers.IO) {
-                flowerDao.boughtBouquet(2)
+                flowerDao.boughtBouquet(3)
                 updateBouquetTrigger()
             }
         }) {
@@ -190,6 +191,7 @@ fun BouquetItem(
     Column() {
         Text(text = bouquet.bouquetName)
         Text(text = "осталось на складе: ${bouquet.countBouquetInOrder}")
+        Text(text = "осталось на складе: ${bouquet.price ?: null}")
     }
 }
 

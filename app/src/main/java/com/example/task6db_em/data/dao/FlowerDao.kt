@@ -18,6 +18,9 @@ interface FlowerDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertFlower(flower: Flowers): Long
 
+    @Query("DELETE FROM flowers")
+    suspend fun deleteAllFlowers()
+
     @Transaction
     suspend fun smartInsertFlower(flower: Flowers): Long {
         val currentFlower = flower
@@ -60,7 +63,7 @@ interface FlowerDao {
         val currentBouquet = bouquet
         val bouquets = getAllBouquets()
         val result = bouquets.find { it.bouquetName == bouquet.bouquetName }?.let { bouquet ->
-            insertBouquet(bouquet.copy(countBouquetInOrder = bouquet.countBouquetInOrder + 1))
+            insertBouquet(bouquet.copy(countBouquetInOrder = bouquet.countBouquetInOrder + 1, price = currentBouquet.price))
         } ?: run {
             insertBouquet(currentBouquet)
         }

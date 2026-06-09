@@ -14,7 +14,7 @@ import com.example.task6db_em.data.entities.FlowersInBouquetCrossRef
         Flowers::class,
         FlowersInBouquetCrossRef::class
     ],
-    version = 3,
+    version = 5,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
