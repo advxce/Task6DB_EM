@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "929126028911",
+    "firebase_url": "https://movies-app-38469-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "movies-app-38469",
+    "storage_bucket": "movies-app-38469.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:929126028911:android:0c2150d306d255394a1f9a",
+        "android_client_info": {
+          "package_name": "com.example.task6db_em"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "929126028911-qh1op5fatj6l18uumd455t3mr9cjj3ri.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAzWdEFtcNRofNKQ8ORJs8iN5mUzsg_fdk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "929126028911-qh1op5fatj6l18uumd455t3mr9cjj3ri.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
