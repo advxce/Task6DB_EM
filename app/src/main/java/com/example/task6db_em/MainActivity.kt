@@ -67,9 +67,9 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            // 2. Запускаем проверку при старте экрана
+
             LaunchedEffect(Unit) {
-                // Запрос нужен только для Android 13 (API 33) и выше
+
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     val hasPermission = ContextCompat.checkSelfPermission(
                         context,
@@ -77,7 +77,6 @@ class MainActivity : ComponentActivity() {
                     ) == PackageManager.PERMISSION_GRANTED
 
                     if (!hasPermission) {
-                        // Если разрешения нет — запрашиваем его у пользователя
                         permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                     }
                 }
