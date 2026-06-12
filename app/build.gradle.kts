@@ -2,22 +2,26 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
-    id("com.apollographql.apollo") version "4.1.1"
+    id("com.apollographql.apollo") version "5.0.0"
 }
 
 android {
     namespace = "com.example.task6db_em"
-    compileSdk = 35
-
+    compileSdk {
+        version = release(36) {
+            minorApiLevel = 1
+        }
+    }
     defaultConfig {
         applicationId = "com.example.task6db_em"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
+        //noinspection WrongGradleMethod
         ksp {
             arg("room.schemaLocation", "$projectDir/schemas")
         }
@@ -39,11 +43,7 @@ android {
     buildFeatures {
         compose = true
     }
-
-
-
 }
-
 
 
 dependencies {
@@ -68,12 +68,17 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
-    implementation("com.apollographql.apollo:apollo-runtime:4.1.1")
+    implementation("com.apollographql.apollo:apollo-runtime:5.0.0")
 }
 
 apollo {
     service("service") {
-        packageName.set("com.myflowershop.graphql")
-        generateKotlinModels.set(true)
+        packageName.set("com.example.task6db_em.graphql")
+
+        // Этот блок скажет Android Studio, откуда забрать схему
+//        introspection {
+//            endpointUrl.set("https://countries.trevorblades.com/")
+//            schemaFile.set(file("src/main/graphql/schema.graphqls"))
+//        }
     }
 }

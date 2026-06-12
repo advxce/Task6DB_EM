@@ -25,11 +25,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.room.Room
+import com.apollographql.apollo.ApolloClient
 import com.example.task6db_em.data.FlowerDatabase
 import com.example.task6db_em.data.dao.FlowerDao
 import com.example.task6db_em.data.entities.Bouquet
 import com.example.task6db_em.data.entities.Flowers
 import com.example.task6db_em.data.entities.FlowersInBouquetRelation
+import com.example.task6db_em.graphql.GetCountriesQuery
 import com.example.task6db_em.ui.theme.Task6DB_EMTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -39,12 +41,14 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
 
     var appDb: FlowerDatabase? = null
+    var apolloClient: ApolloClient? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
 
         appDb = (this.application as App).db
+        apolloClient = (this.application as App).apolloClient
 
         enableEdgeToEdge()
         setContent {
@@ -54,9 +58,17 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.padding(innerPadding),
                         appDb!!
                     )
+                    TestApollo(apolloClient!!)
                 }
             }
         }
+    }
+
+    override fun onDestroy() {
+        appDb?.close()
+        appDb = null
+        apolloClient = null
+        super.onDestroy()
     }
 }
 
@@ -195,6 +207,32 @@ fun BouquetItem(
     }
 }
 
+
+@Composable
+fun TestApollo(apolloClient: ApolloClient){
+    LaunchedEffect(Unit) {
+        try {
+            val response = apolloClient.query(GetCountriesQuery()).execute()
+            val country = response.data?.country
+
+            if (country != null) {
+                val info = """
+                                Страна: ${country.name} ${country.emoji}
+                                Столица: ${country.capital}
+                                Код: ${country.code}
+                                Язык: ${country.languages.firstOrNull()?.name ?: "Неизвестно"}
+                            """.trimIndent()
+
+                println( "Успех: $info")
+            } else {
+                println("Сервер вернул пустые данные")
+            }
+        } catch (e: Exception) {
+           println( "$e Ошибка")
+
+        }
+    }
+}
 
 @Preview(showBackground = true)
 @Composable

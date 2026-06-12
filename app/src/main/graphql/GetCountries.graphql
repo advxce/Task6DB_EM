@@ -1,0 +1,12 @@
+query  GetCountries{
+    country(code:"RU"){
+        capital
+        code
+        name
+        emoji
+        languages {
+            code
+            name
+        }
+    }
+}
