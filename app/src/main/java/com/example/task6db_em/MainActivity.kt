@@ -31,21 +31,26 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import androidx.room.Room
 import com.example.task6db_em.data.FlowerDatabase
 import com.example.task6db_em.data.dao.FlowerDao
 import com.example.task6db_em.data.entities.Bouquet
 import com.example.task6db_em.data.entities.Flowers
 import com.example.task6db_em.data.entities.FlowersInBouquetRelation
+import com.example.task6db_em.ui.authorized.AuthorizedScreen
+import com.example.task6db_em.ui.chat.ChatScreen
+import com.example.task6db_em.ui.navigation.Router
+import com.example.task6db_em.ui.navigation.Screen
 import com.example.task6db_em.ui.theme.Task6DB_EMTheme
+import com.example.task6db_em.ui.users.UsersScreen
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-class MainActivity : ComponentActivity() {
+class MainActivity : ComponentActivity(), Router {
 
     var appDb: FlowerDatabase? = null
+
+    var currentScreen by mutableStateOf<Screen>(Screen.AuthorizedScreen)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -56,6 +61,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val context = LocalContext.current
+
+
 
             val permissionLauncher = rememberLauncherForActivityResult(
                 contract = ActivityResultContracts.RequestPermission()
@@ -87,13 +94,31 @@ class MainActivity : ComponentActivity() {
 
             Task6DB_EMTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        modifier = Modifier.padding(innerPadding),
-                        appDb!!
-                    )
+//                    Greeting(
+//                        modifier = Modifier.padding(innerPadding),
+//                        appDb!!
+//                    )
+
+                    when (currentScreen) {
+                        Screen.AuthorizedScreen -> AuthorizedScreen(Modifier.padding(innerPadding))
+                        is Screen.UsersScreen -> {
+                            val usersScreenVal = currentScreen as Screen.UsersScreen
+                            UsersScreen(usersScreenVal.username)
+                        }
+                        is Screen.ChatScreen -> {
+                            val chatScreenVal = currentScreen as Screen.ChatScreen
+                            ChatScreen(partnerName = chatScreenVal.username, chatId = chatScreenVal.chatId)
+                        }
+                    }
+
+
                 }
             }
         }
+    }
+
+    override fun navigateTo(screen: Screen) {
+        currentScreen = screen
     }
 }
 
