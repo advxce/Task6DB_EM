@@ -11,14 +11,15 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.example.task6db_em.ui.navigation.NavViewModel
 import com.example.task6db_em.ui.navigation.Router
 import com.example.task6db_em.ui.navigation.Screen
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.firestore
 
 @Composable
-fun MyChatsScreen(yourName: String) {
-    val router = (LocalContext.current as Router)
+fun MyChatsScreen(yourName: String, navViewModel: NavViewModel) {
+//    val router = (LocalContext.current as Router)
     val chatsFirestore = Firebase.firestore.collection("chats")
 
     var myChats by remember { mutableStateOf<List<Pair<String, String>>>(emptyList()) }
@@ -52,7 +53,7 @@ fun MyChatsScreen(yourName: String) {
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable {
-                                router.navigateTo(
+                                navViewModel.navigateTo(
                                     Screen.ChatScreen(
                                         username = yourName,
                                         partnerName = partnerName,

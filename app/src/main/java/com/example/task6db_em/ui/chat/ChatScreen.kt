@@ -24,6 +24,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.task6db_em.convertMillisToDateString
+import com.example.task6db_em.ui.navigation.NavViewModel
 import com.example.task6db_em.ui.navigation.Router
 import com.example.task6db_em.ui.navigation.Screen
 import com.google.firebase.Firebase
@@ -36,10 +37,11 @@ fun ChatScreen(
     modifier: Modifier = Modifier,
     chatId: String,
     yourName: String,
-    partnerName: String
+    partnerName: String,
+    navViewModel: NavViewModel
 ) {
     val context = LocalContext.current
-    val router = (context as Router)
+//    val router = (context as Router)
 
     val messagesFirestore = Firebase.firestore
         .collection("chats")
@@ -87,7 +89,7 @@ fun ChatScreen(
             Text("Chat with: $partnerName")
             Button(
                 onClick = {
-                    router.navigateTo(Screen.MyChatsScreen(yourName))
+                    navViewModel.navigateTo(Screen.MyChatsScreen(yourName))
                 }
             ) { Text("To chats") }
         }

@@ -10,6 +10,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,6 +22,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,32 +41,30 @@ import com.example.task6db_em.data.entities.FlowersInBouquetRelation
 import com.example.task6db_em.ui.authorized.AuthorizedScreen
 import com.example.task6db_em.ui.chat.ChatScreen
 import com.example.task6db_em.ui.chat.MyChatsScreen
-import com.example.task6db_em.ui.navigation.Router
+import com.example.task6db_em.ui.navigation.NavViewModel
 import com.example.task6db_em.ui.navigation.Screen
 import com.example.task6db_em.ui.theme.Task6DB_EMTheme
 import com.example.task6db_em.ui.users.UsersScreen
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlin.getValue
 
-class MainActivity : ComponentActivity(), Router {
+class MainActivity : ComponentActivity(){
 
     var appDb: FlowerDatabase? = null
 
-    var currentScreen by mutableStateOf<Screen>(Screen.AuthorizedScreen)
+    val navViewModel by viewModels<NavViewModel>()
+
+//    var currentScreen by mutableStateOf<Screen>(Screen.AuthorizedScreen)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-
         appDb = (this.application as App).db
-
         enableEdgeToEdge()
         setContent {
             val context = LocalContext.current
-
-
-
+            val currentScreen by navViewModel.currentScreen.collectAsState()
             val permissionLauncher = rememberLauncherForActivityResult(
                 contract = ActivityResultContracts.RequestPermission()
             ) { isGranted ->
@@ -101,18 +101,25 @@ class MainActivity : ComponentActivity(), Router {
 //                    )
 
                     when (currentScreen) {
-                        Screen.AuthorizedScreen -> AuthorizedScreen(Modifier.padding(innerPadding))
+                        Screen.AuthorizedScreen -> AuthorizedScreen(Modifier.padding(innerPadding), navViewModel)
                         is Screen.UsersScreen -> {
                             val usersScreenVal = currentScreen as Screen.UsersScreen
-                            UsersScreen(usersScreenVal.username)
+                            UsersScreen(usersScreenVal.username, navViewModel = navViewModel)
                         }
                         is Screen.ChatScreen -> {
                             val chatScreenVal = currentScreen as Screen.ChatScreen
-                            ChatScreen(yourName = chatScreenVal.username, chatId = chatScreenVal.chatId, partnerName = chatScreenVal.partnerName)
+                            ChatScreen(
+                                yourName = chatScreenVal.username,
+                                chatId = chatScreenVal.chatId,
+                                partnerName = chatScreenVal.partnerName,
+                                navViewModel = navViewModel)
                         }
                         is Screen.MyChatsScreen -> {
                             val screenVal = currentScreen as Screen.MyChatsScreen
-                            MyChatsScreen(yourName = screenVal.username)
+                            MyChatsScreen(
+                                yourName = screenVal.username,
+                                navViewModel = navViewModel
+                            )
                         }
                     }
 
@@ -122,9 +129,9 @@ class MainActivity : ComponentActivity(), Router {
         }
     }
 
-    override fun navigateTo(screen: Screen) {
-        currentScreen = screen
-    }
+//    override fun navigateTo(screen: Screen) {
+//        currentScreen = screen
+//    }
 }
 
 @Composable

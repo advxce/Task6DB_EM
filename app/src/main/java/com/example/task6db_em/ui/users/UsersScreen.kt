@@ -18,13 +18,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.example.task6db_em.ui.navigation.NavViewModel
 import com.google.firebase.firestore.firestore
 import kotlin.collections.emptyList
 
 @Composable
-fun UsersScreen(yourName: String) {
+fun UsersScreen(yourName: String, navViewModel: NavViewModel) {
     val context = LocalContext.current
-    val router = (context as Router)
+//    val router = (context as Router)
 
     val usersFirestore = Firebase.firestore.collection("users")
     val chatsFirestore = Firebase.firestore.collection("chats")
@@ -63,7 +64,7 @@ fun UsersScreen(yourName: String) {
                                     "timestamp" to System.currentTimeMillis()
                                 )
                             ).addOnSuccessListener {
-                                router.navigateTo(Screen.ChatScreen(username = yourName,partnerName = partnerName, chatId = chatId))
+                                navViewModel.navigateTo(Screen.ChatScreen(username = yourName,partnerName = partnerName, chatId = chatId))
                             }
 
                         }
@@ -81,14 +82,14 @@ fun UsersScreen(yourName: String) {
         }
         Button(
             onClick = {
-                router.navigateTo(Screen.AuthorizedScreen)
+                navViewModel.navigateTo(Screen.AuthorizedScreen)
             }
         ) {
             Text("Go to AuthorizedScreen")
         }
         Button(
             onClick = {
-                router.navigateTo(Screen.MyChatsScreen(yourName))
+                navViewModel.navigateTo(Screen.MyChatsScreen(yourName))
             }
         ) {
             Text("Go to MyChatsScreen")

@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import com.example.task6db_em.ui.navigation.NavViewModel
 import com.example.task6db_em.ui.navigation.Router
 import com.example.task6db_em.ui.navigation.Screen
 import com.google.firebase.Firebase
@@ -25,10 +26,10 @@ import com.google.firebase.firestore.QuerySnapshot
 import com.google.firebase.firestore.firestore
 
 @Composable
-fun AuthorizedScreen(modifier: Modifier = Modifier) {
+fun AuthorizedScreen(modifier: Modifier = Modifier, navViewModel: NavViewModel) {
 
     val context = LocalContext.current
-    val router = (context as Router)
+//    val router = (context as Router)
 
     var login by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -76,7 +77,7 @@ fun AuthorizedScreen(modifier: Modifier = Modifier) {
                                 )
                             )
                                 .addOnSuccessListener {
-                                    router.navigateTo(Screen.UsersScreen(login))
+                                    navViewModel.navigateTo(Screen.UsersScreen(login))
                                 }
                             return@addOnSuccessListener
                         }
@@ -86,7 +87,7 @@ fun AuthorizedScreen(modifier: Modifier = Modifier) {
                         val passwordUser = userDoc.getString("password")
 
                         if (loginUser == login && passwordUser == password) {
-                            router.navigateTo(Screen.UsersScreen(login))
+                            navViewModel.navigateTo(Screen.UsersScreen(login))
                         } else {
                             Toast.makeText(context, "Wrong password", Toast.LENGTH_SHORT).show()
                         }
