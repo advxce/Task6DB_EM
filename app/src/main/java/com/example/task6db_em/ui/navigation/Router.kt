@@ -10,5 +10,7 @@ interface Router {
 sealed interface Screen{
     object AuthorizedScreen: Screen
     data class UsersScreen(val username: String): Screen
-    data class ChatScreen(val username:String, val chatId: String): Screen
+    data class ChatScreen(val username:String,val partnerName: String, val chatId: String): Screen
+
+    data class MyChatsScreen(val username: String) : Screen
 }

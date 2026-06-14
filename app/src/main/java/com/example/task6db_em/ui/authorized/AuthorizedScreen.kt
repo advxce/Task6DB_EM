@@ -75,8 +75,7 @@ fun AuthorizedScreen(modifier: Modifier = Modifier) {
                                     "password" to password
                                 )
                             )
-                                .addOnSuccessListener { docRef ->
-
+                                .addOnSuccessListener {
                                     router.navigateTo(Screen.UsersScreen(login))
                                 }
                             return@addOnSuccessListener

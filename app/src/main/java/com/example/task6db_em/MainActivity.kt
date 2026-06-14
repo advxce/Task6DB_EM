@@ -38,6 +38,7 @@ import com.example.task6db_em.data.entities.Flowers
 import com.example.task6db_em.data.entities.FlowersInBouquetRelation
 import com.example.task6db_em.ui.authorized.AuthorizedScreen
 import com.example.task6db_em.ui.chat.ChatScreen
+import com.example.task6db_em.ui.chat.MyChatsScreen
 import com.example.task6db_em.ui.navigation.Router
 import com.example.task6db_em.ui.navigation.Screen
 import com.example.task6db_em.ui.theme.Task6DB_EMTheme
@@ -107,7 +108,11 @@ class MainActivity : ComponentActivity(), Router {
                         }
                         is Screen.ChatScreen -> {
                             val chatScreenVal = currentScreen as Screen.ChatScreen
-                            ChatScreen(partnerName = chatScreenVal.username, chatId = chatScreenVal.chatId)
+                            ChatScreen(yourName = chatScreenVal.username, chatId = chatScreenVal.chatId, partnerName = chatScreenVal.partnerName)
+                        }
+                        is Screen.MyChatsScreen -> {
+                            val screenVal = currentScreen as Screen.MyChatsScreen
+                            MyChatsScreen(yourName = screenVal.username)
                         }
                     }
 

@@ -58,6 +58,7 @@ dependencies {
 
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
+    implementation(libs.androidx.core.i18n)
     ksp(libs.androidx.room.compiler)
 
     testImplementation(libs.junit)

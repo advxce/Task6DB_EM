@@ -63,7 +63,7 @@ fun UsersScreen(yourName: String) {
                                     "timestamp" to System.currentTimeMillis()
                                 )
                             ).addOnSuccessListener {
-                                router.navigateTo(Screen.ChatScreen(username = partnerName, chatId = chatId))
+                                router.navigateTo(Screen.ChatScreen(username = yourName,partnerName = partnerName, chatId = chatId))
                             }
 
                         }
@@ -85,6 +85,13 @@ fun UsersScreen(yourName: String) {
             }
         ) {
             Text("Go to AuthorizedScreen")
+        }
+        Button(
+            onClick = {
+                router.navigateTo(Screen.MyChatsScreen(yourName))
+            }
+        ) {
+            Text("Go to MyChatsScreen")
         }
     }
 }
