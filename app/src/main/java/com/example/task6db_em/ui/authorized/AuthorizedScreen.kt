@@ -81,7 +81,7 @@ fun AuthorizedScreen(modifier: Modifier = Modifier, navViewModel: NavViewModel) 
                                 }
                             return@addOnSuccessListener
                         }
-
+                            //
                         val userDoc = snapshot.documents.first()
                         val loginUser = userDoc.getString("login")
                         val passwordUser = userDoc.getString("password")
