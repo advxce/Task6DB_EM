@@ -24,26 +24,38 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.room.Room
 import com.example.task6db_em.data.FlowerDatabase
 import com.example.task6db_em.data.dao.FlowerDao
 import com.example.task6db_em.data.entities.Bouquet
 import com.example.task6db_em.data.entities.Flowers
 import com.example.task6db_em.data.entities.FlowersInBouquetRelation
+import com.example.task6db_em.task4.CarFactory
+import com.example.task6db_em.task4.HeavyCarFactoryImpl
 import com.example.task6db_em.ui.theme.Task6DB_EMTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+
+class CarShop(val carFactory: CarFactory){
+    fun carPresentation(){
+        val car = carFactory.createCar()
+        val engine = carFactory.createEngine()
+
+        car.drive()
+        engine.start()
+    }
+}
 
 class MainActivity : ComponentActivity() {
 
     var appDb: FlowerDatabase? = null
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-
+        val carShop = CarShop(HeavyCarFactoryImpl())
+        carShop.carPresentation()
         appDb = (this.application as App).db
 
         enableEdgeToEdge()
